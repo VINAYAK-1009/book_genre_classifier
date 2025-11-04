@@ -23,13 +23,10 @@ import nltk
 from nltk.corpus import stopwords
 from nltk.stem import WordNetLemmatizer
 
-# Download nltk resources
+
 nltk.download('stopwords', quiet=True)
 nltk.download('wordnet', quiet=True)
 
-# --------------------------
-# Preprocessing
-# --------------------------
 def preprocess_text(text):
     text = text.lower()
     text = re.sub(r'\d+', '', text)
@@ -62,9 +59,6 @@ def train_model(df, model_type="Naive Bayes"):
     return model, vectorizer, acc, cm, report
 
 
-# --------------------------
-# STREAMLIT UI
-# --------------------------
 st.set_page_config(page_title="📚 Book Genre Classifier", layout="wide")
 
 st.title("📚 Book Genre Classifier — Enhanced Edition")
@@ -86,9 +80,6 @@ with st.spinner("Training model... ⏳"):
 
 st.success(f"✅ {model_type} Model Trained — Accuracy: **{acc*100:.2f}%**")
 
-# --------------------------
-# 📊 Model Performance Dashboard
-# --------------------------
 st.header("📊 Model Performance Dashboard")
 
 col1, col2 = st.columns(2)
@@ -105,9 +96,7 @@ with col2:
     report_df = pd.DataFrame(report).transpose()
     st.dataframe(report_df.style.background_gradient(cmap='Blues'))
 
-# --------------------------
-# ☁️ WordCloud Visualization
-# --------------------------
+
 st.header("☁️ WordCloud by Genre")
 selected_genre = st.selectbox("Select Genre for WordCloud", df['genre'].unique())
 genre_text = " ".join(df[df['genre'] == selected_genre]['text'])
@@ -117,9 +106,7 @@ ax.imshow(wordcloud, interpolation="bilinear")
 ax.axis("off")
 st.pyplot(fig)
 
-# --------------------------
-# 🔮 Prediction Section
-# --------------------------
+
 st.header("🔮 Predict Genre from Description")
 user_input = st.text_area("Enter a book description:")
 
